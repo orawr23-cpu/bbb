@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title> 😏😏😏</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+#app {
+  text-align: center;
+}
+
+button {
+  font-size: 22px;
+  padding: 14px 30px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yes {
+  background: limegreen;
+}
+
+#no {
+  position: absolute;
+  background: crimson;
+}
+
+.shake {
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+  <h1 id="question">Vrei sa ramai la mine? 😏😏</h1>
+  <p id="msg"></p>
+
+  <button id="yes">DA 😍</button>
+  <button id="no">NU 😒</button>
+</div>
+
+<script>
+let tries = 0;
+const messages = [
+  "Sigur vrei să faci asta? 😏",
+  "Nu merge butonul ăla…",
+  "Mai încearcă 🤭",
+  "Universul zice NU la NU",
+  "Serios acum…"
+];
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const msg = document.getElementById("msg");
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+function moveNo() {
+  tries++;
+  msg.innerText = messages[Math.floor(Math.random()*messages.length)];
+
+  if (tries > 6) {
+    noBtn.style.display = "none";
+    msg.innerText = "Butonul NU a cedat psihic 😵";
+    return;
+  }
+
+  noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+  noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+}
+
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+    <div style="text-align:center">
+      <h1>O decizie corecta 😎💖</h1>
+      <p>Ai ales corect.</p>
+    </div>
+  `;
+});
+</script>
+
+</body>
+</html>
